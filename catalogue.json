@@ -1,0 +1,18 @@
+{
+  "schema": "org-portal-catalogue/v0.1",
+  "org": "JanSetu Digital Seva Foundation",
+  "synthetic": true,
+  "maps": [
+    {
+      "id": "INFRAMAP-01",
+      "repo": "InfraMap01",
+      "site": "https://janasetu.github.io/InfraMap01/",
+      "vertical": "institutions",
+      "band": "T1",
+      "devices": 565,
+      "sites": 3,
+      "threat_level": "TL-3",
+      "variants": 45
+    }
+  ]
+}

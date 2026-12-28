@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JanSetu Digital Seva Foundation — InfraMap portal</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; }
+  main { max-width: 880px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-size: 1.7rem; margin: 0 0 .25rem; }
+  h2 { font-size: 1.15rem; margin: 2.2rem 0 .6rem; }
+  p, li { line-height: 1.5; }
+  .muted { opacity: .7; font-size: .9rem; }
+  .card { border: 1px solid rgba(128,128,128,.35); border-radius: 10px; padding: 1rem 1.1rem; margin: .8rem 0; }
+  .card h3 { margin: 0 0 .3rem; font-size: 1.05rem; }
+  .tag { display: inline-block; border: 1px solid currentColor; border-radius: 999px;
+         padding: .05rem .5rem; font-size: .76rem; margin-right: .3rem; }
+  a { color: inherit; }
+  code { font-size: .85rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>JanSetu Digital Seva Foundation</h1>
+  <p class="muted">Synthetic organisation portal. Every name, identifier and address is generated.</p>
+
+  <p>Infrastructure maps for test automation: each map is a synthetic organisation — its people,
+  devices, network, policies, tickets, threat library and scenarios — generated deterministically
+  from a seed.</p>
+
+  <h2>Maps</h2>
+  <div class="card">
+    <h3><a href="https://janasetu.github.io/InfraMap01/">InfraMap01 — JanSetu reference map</a></h3>
+    <p>
+      <span class="tag">INFRAMAP-01</span>
+      <span class="tag">institutions</span>
+      <span class="tag">T1</span>
+      <span class="tag">565 devices</span>
+      <span class="tag">3 sites</span>
+      <span class="tag">TL-3</span>
+    </p>
+    <p class="muted">9 sizes × 5 threat levels = 45 variants from one generator ·
+    <a href="https://github.com/janasetu/InfraMap01">repository</a></p>
+  </div>
+
+  <h2>How a map is used</h2>
+  <ul>
+    <li>Each map repo publishes its own catalogue at <code>/&lt;repo&gt;/</code>.</li>
+    <li>This portal is the index: one card per map, no copies of map data.</li>
+    <li>A variant is parameters, not a copy: <code>python3 code/generate.py --size S3 --threat TL-4</code>.</li>
+  </ul>
+
+  <p class="muted">Source: <a href="https://github.com/janasetu/janasetu.github.io">github.com/janasetu/janasetu.github.io</a></p>
+</main>
+</body>
+</html>
