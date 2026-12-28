@@ -59,3 +59,7 @@ input[type=range]{padding:0}
 .sitecard h3{margin:0 0 .2rem}
 svg{width:100%;height:auto;color:inherit}
 details summary{cursor:pointer;color:var(--accent)}
+.bar{display:grid;grid-template-columns:120px 1fr 54px;gap:.5rem;align-items:center;font-size:.82rem;margin:.22rem 0}
+.bt{height:9px;background:rgba(128,128,128,.2);border-radius:5px;overflow:hidden}
+.bf{display:block;height:100%;background:var(--accent)}
+.bn{text-align:right;font-variant-numeric:tabular-nums}

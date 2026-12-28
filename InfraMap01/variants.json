@@ -311,5 +311,29 @@
       "subnet": "10.30.0.0/16",
       "vlans": "hub-staff 10.30.10.0/24 \u00b7 training 10.30.20.0/24 \u00b7 management 10.30.30.0/24"
     }
-  ]
+  ],
+  "preview": {
+    "fleet": {
+      "laptop": 95,
+      "desktop": 150,
+      "android_tablet": 320
+    },
+    "os": {
+      "Ubuntu 22.04": 159,
+      "Windows 11": 86,
+      "Android 13": 85,
+      "Android 14": 235
+    },
+    "compliance": {
+      "COMPLIANT": 406,
+      "NON_COMPLIANT": 159
+    },
+    "encrypted": 513,
+    "patch": {
+      "fresh": 273,
+      "mid": 178,
+      "stale": 114
+    },
+    "tickets": 120
+  }
 }
