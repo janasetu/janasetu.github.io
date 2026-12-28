@@ -1,0 +1,113 @@
+{
+  "schema": "inframap-catalogue/v0.1",
+  "map": {
+    "id": "INFRAMAP-01",
+    "name": "JanSetu Digital Seva Foundation",
+    "vertical": "institutions",
+    "band": "T1",
+    "devices": 565,
+    "sites": 3,
+    "threat_level": "TL-3",
+    "seed": 20261228
+  },
+  "sizes": [
+    {
+      "id": "S1",
+      "label": "Single-site office",
+      "band": "T0",
+      "devices": 250,
+      "sites": 1,
+      "staff": 260
+    },
+    {
+      "id": "S2",
+      "label": "JanSetu reference",
+      "band": "T1",
+      "devices": 565,
+      "sites": 3,
+      "staff": 595
+    },
+    {
+      "id": "S3",
+      "label": "District cluster",
+      "band": "T1",
+      "devices": 1000,
+      "sites": 4,
+      "staff": 1050
+    },
+    {
+      "id": "S4",
+      "label": "Multi-district programme",
+      "band": "T1",
+      "devices": 2500,
+      "sites": 6,
+      "staff": 2600
+    },
+    {
+      "id": "S5",
+      "label": "State programme",
+      "T1 top": null,
+      "band": "T1",
+      "devices": 5000,
+      "sites": 10,
+      "staff": 5200
+    },
+    {
+      "id": "S6",
+      "label": "State department",
+      "entry": null,
+      "band": "T2",
+      "devices": 10000,
+      "sites": 20,
+      "staff": 10400
+    },
+    {
+      "id": "S7",
+      "label": "State department",
+      "band": "T2",
+      "devices": 25000,
+      "sites": 40,
+      "staff": 26000
+    },
+    {
+      "id": "S8",
+      "label": "State department",
+      "T2 top": null,
+      "band": "T2",
+      "devices": 50000,
+      "sites": 60,
+      "staff": 52000
+    },
+    {
+      "id": "S9",
+      "label": "National programme",
+      "band": "T3",
+      "devices": 60000,
+      "sites": 80,
+      "staff": 62000
+    }
+  ],
+  "threat_levels": [
+    {
+      "id": "TL-1",
+      "meaning": "Baseline \u2014 opportunistic, commodity, no targeted adversary"
+    },
+    {
+      "id": "TL-2",
+      "meaning": "Elevated \u2014 organised crime, commodity ransomware, phishing"
+    },
+    {
+      "id": "TL-3",
+      "meaning": "Substantial \u2014 targeted activity, some capability, insider risk"
+    },
+    {
+      "id": "TL-4",
+      "meaning": "High \u2014 well-resourced, persistent"
+    },
+    {
+      "id": "TL-5",
+      "meaning": "Critical \u2014 nation-state, supply chain, critical infrastructure grade"
+    }
+  ],
+  "variants": 45
+}
