@@ -1,19 +1,22 @@
 # JanSetu Digital Seva Foundation — portal
 
-The organisation's landing page, served at <https://janasetu.github.io/>.
+Served at <https://janasetu.github.io/>. Synthetic organisation: every name, identifier and address is generated.
 
-Synthetic organisation: every name, identifier and address is generated.
+## Pages
 
-## Maps
+| Page | What it is |
+| :--- | :--- |
+| `index.html` | Landing page — what an InfraMap is, and how it is used |
+| `how-to.html` | How to use an image: the URL contract, the steps, the file list |
+| `InfraMap01/index.html` | InfraMap01 overview — size bands, threat levels, data files |
+| `InfraMap01/map.html` | Interactive map and variant builder |
+| `InfraMap01/catalogue.json` | The URL a platform is given: map entry, sizes, threat levels |
+| `InfraMap01/variants.json` | Sizes, levels, threat cards and sites, machine-readable |
+| `style.css` | Shared stylesheet |
 
-| Map | Vertical | Band | Devices | Threat level |
-| :--- | :--- | :--- | ---: | :--- |
-| [InfraMap01](https://janasetu.github.io/InfraMap01/) | institutions | T1 | 565 | TL-3 |
-
-Each map repository publishes its own catalogue at `/<repo>/`. This repository is only the
-index — it holds no map data. `catalogue.json` lists the maps; `index.html` renders it.
+Each page carries a help panel on the right and the same navigation bar.
 
 ## Adding a map
 
-1. Publish the map repository's own Pages site from its `site/` folder.
+1. Publish the map under `/<repo>/` in this repository.
 2. Add a card to `index.html` and an entry to `catalogue.json`.

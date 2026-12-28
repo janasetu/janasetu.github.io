@@ -4,54 +4,101 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JanSetu Digital Seva Foundation — InfraMap portal</title>
-<style>
-  :root { color-scheme: light dark; }
-  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; }
-  main { max-width: 880px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
-  h1 { font-size: 1.7rem; margin: 0 0 .25rem; }
-  h2 { font-size: 1.15rem; margin: 2.2rem 0 .6rem; }
-  p, li { line-height: 1.5; }
-  .muted { opacity: .7; font-size: .9rem; }
-  .card { border: 1px solid rgba(128,128,128,.35); border-radius: 10px; padding: 1rem 1.1rem; margin: .8rem 0; }
-  .card h3 { margin: 0 0 .3rem; font-size: 1.05rem; }
-  .tag { display: inline-block; border: 1px solid currentColor; border-radius: 999px;
-         padding: .05rem .5rem; font-size: .76rem; margin-right: .3rem; }
-  a { color: inherit; }
-  code { font-size: .85rem; }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <h1>JanSetu Digital Seva Foundation</h1>
-  <p class="muted">Synthetic organisation portal. Every name, identifier and address is generated.</p>
+<nav class="nav"><div class="wrap navin">
+  <a class="brand" href="index.html">JanSetu <span>· InfraMap portal</span></a>
+  <div class="links">
+    <a class="on" href="index.html">Home</a>
+    <a href="InfraMap01/">InfraMap01</a>
+    <a href="InfraMap01/map.html">Interactive map</a>
+    <a href="how-to.html">How to use</a>
+  </div>
+</div></nav>
 
-  <p>Infrastructure maps for test automation: each map is a synthetic organisation — its people,
-  devices, network, policies, tickets, threat library and scenarios — generated deterministically
-  from a seed.</p>
+<main class="wrap layout">
+  <div>
+    <header class="hero">
+      <h1>A synthetic organisation you can test against.</h1>
+      <p class="lead">JanSetu Digital Seva Foundation is a fictional Indian non-profit — 565 devices,
+      595 people, three sites — published as an <strong>infrastructure map</strong>: people, devices,
+      network, policies, tickets, threat library and scenarios, generated deterministically from a seed.</p>
+      <div class="btns">
+        <a class="btn primary" href="InfraMap01/map.html">Open the interactive map</a>
+        <a class="btn" href="how-to.html">How to use an image</a>
+      </div>
+      <p>
+        <span class="tag on">INFRAMAP-01</span>
+        <span class="tag">institutions</span>
+        <span class="tag">T1 · 565 devices</span>
+        <span class="tag">3 sites</span>
+        <span class="tag">TL-3</span>
+      </p>
+    </header>
 
-  <h2>Maps</h2>
-  <div class="card">
-    <h3><a href="InfraMap01/">InfraMap01 — JanSetu reference map</a></h3>
-    <p>
-      <span class="tag">INFRAMAP-01</span>
-      <span class="tag">institutions</span>
-      <span class="tag">T1</span>
-      <span class="tag">565 devices</span>
-      <span class="tag">3 sites</span>
-      <span class="tag">TL-3</span>
-    </p>
-    <p class="muted">9 sizes × 5 threat levels = 45 variants from one generator ·
-    <a href="InfraMap01/map.html">visual map</a></p>
+    <div class="grid g4">
+      <div class="stat"><b>565</b><span>devices</span></div>
+      <div class="stat"><b>595</b><span>staff</span></div>
+      <div class="stat"><b>3</b><span>sites</span></div>
+      <div class="stat"><b>12</b><span>threat cards</span></div>
+      <div class="stat"><b>45</b><span>variants</span></div>
+    </div>
+
+    <h2>What this is</h2>
+    <p>An InfraMap is a synthetic organisation rendered as data. Nothing here is a real person, company,
+    registration, phone number or address — every record is generated and marked synthetic.</p>
+    <p>It exists so a security platform can be tested end to end without a real estate: the map gives you
+    an organisation to load, a fleet to enrol, tickets to work, and a threat library to run against.</p>
+
+    <h2>Built for</h2>
+    <div class="grid g3">
+      <div class="card"><h3>Platform developers</h3><p class="muted">Load an organisation, enrol 565 devices,
+      raise tickets, run the ingest path, and check that the console shows what the data says.</p></div>
+      <div class="card"><h3>Cyber-defence researchers</h3><p class="muted">Twelve threat cards, each mapped
+      to NIST CSF 2.0, NIST SP 800-53, MITRE ATT&amp;CK, OCSF and the CERT-In / DPDP clocks.</p></div>
+      <div class="card"><h3>Trainers and presenters</h3><p class="muted">A consistent organisation to walk
+      through — same seed, same data, every time.</p></div>
+    </div>
+
+    <h2>How it is used</h2>
+    <p>Give the platform one URL. It reads the catalogue, picks a variant, builds the image.</p>
+    <pre><code>https://janasetu.github.io/InfraMap01/catalogue.json</code></pre>
+    <ol>
+      <li><strong>Read</strong> — the catalogue lists the map, its sizes (S1–S9) and threat levels (TL-1–TL-5).</li>
+      <li><strong>Pick</strong> — a variant is two parameters: a size and a threat level.</li>
+      <li><strong>Build</strong> — <code>python3 code/generate.py --size S3 --threat TL-4</code> writes the
+      data files and a manifest with a sha256 for each.</li>
+      <li><strong>Load</strong> — feed people, devices, tickets and the threat pack into the platform.</li>
+    </ol>
+    <p class="muted">More detail: <a href="how-to.html">How to use an image</a>.</p>
+
+    <h2>The map</h2>
+    <div class="card">
+      <h3><a href="InfraMap01/">InfraMap01 — JanSetu reference map</a></h3>
+      <p class="muted">S2 · institutions · T1 · 565 devices · 3 sites · TL-3 — 8 of 12 threat cards in play.</p>
+      <p><a href="InfraMap01/map.html">Interactive map and variant builder</a> ·
+         <a href="InfraMap01/">Map overview</a></p>
+    </div>
+
+    <p class="muted">Synthetic organisation. Every name, identifier and address is generated.</p>
   </div>
 
-  <h2>How a map is used</h2>
-  <ul>
-    <li>Each map publishes its catalogue and visual map at <code>/&lt;repo&gt;/</code>.</li>
-    <li>This portal is the index: one card per map, no copies of map data.</li>
-    <li>A variant is parameters, not a copy: <code>python3 code/generate.py --size S3 --threat TL-4</code>.</li>
-  </ul>
-
-  <p class="muted">Source: <a href="https://github.com/janasetu/janasetu.github.io">github.com/janasetu/janasetu.github.io</a></p>
+  <aside class="help">
+    <h2>Help</h2>
+    <h3>What is this portal?</h3>
+    <p>The index of JanSetu's infrastructure maps — synthetic organisations used for test automation.</p>
+    <h3>Synthetic only</h3>
+    <p>No real person, company, registration, phone number or address. Every record carries a synthetic marker.</p>
+    <h3>Start here</h3>
+    <ul>
+      <li><a href="InfraMap01/map.html">Interactive map</a> — pick a size and a threat level, see the numbers change</li>
+      <li><a href="InfraMap01/">Map overview</a> — what the map contains</li>
+      <li><a href="how-to.html">How to use an image</a> — the steps for a platform</li>
+    </ul>
+    <h3>One URL to the platform</h3>
+    <p><code>janasetu.github.io/InfraMap01/catalogue.json</code></p>
+  </aside>
 </main>
 </body>
 </html>

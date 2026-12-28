@@ -3,114 +3,270 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>InfraMap01 — visual map</title>
-<style>
-  :root { color-scheme: light dark; }
-  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; }
-  main { max-width: 920px; margin: 0 auto; padding: 2.2rem 1.2rem 4rem; }
-  h1 { font-size: 1.6rem; margin: 0 0 .2rem; }
-  h2 { font-size: 1.1rem; margin: 2.2rem 0 .6rem; }
-  p, li { line-height: 1.5; }
-  .muted { opacity: .72; font-size: .88rem; }
-  .tag { display: inline-block; border: 1px solid currentColor; border-radius: 999px;
-         padding: .05rem .5rem; font-size: .74rem; margin-right: .3rem; }
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .7rem; margin: 1.2rem 0; }
-  .stat { border: 1px solid rgba(128,128,128,.35); border-radius: 10px; padding: .8rem .9rem; }
-  .stat b { display: block; font-size: 1.5rem; }
-  .sites { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: .7rem; }
-  .card { border: 1px solid rgba(128,128,128,.35); border-radius: 10px; padding: .9rem 1rem; }
-  .card h3 { margin: 0 0 .3rem; font-size: 1rem; }
-  .bar { display: grid; grid-template-columns: 150px 1fr 60px; gap: .5rem; align-items: center; margin: .3rem 0; font-size: .9rem; }
-  .bt { height: 10px; background: rgba(128,128,128,.2); border-radius: 6px; overflow: hidden; }
-  .bf { display: block; height: 100%; }
-  .bn { text-align: right; font-variant-numeric: tabular-nums; }
-  table { border-collapse: collapse; width: 100%; font-size: .84rem; }
-  th, td { text-align: left; padding: .35rem .45rem; border-bottom: 1px solid rgba(128,128,128,.3); }
-  td.on { outline: 2px solid #4b7bec; }
-  svg { width: 100%; height: auto; color: inherit; }
-  a { color: inherit; }
-</style>
+<title>InfraMap01 — interactive map</title>
+<link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<main>
-  <h1>InfraMap01 — JanSetu Digital Seva Foundation</h1>
-  <p class="muted">Synthetic organisation · INFRAMAP-01 · seed 20261228 · generated from conf/</p>
+<nav class="nav"><div class="wrap navin">
+  <a class="brand" href="../index.html">JanSetu <span>· InfraMap portal</span></a>
+  <div class="links">
+    <a href="../index.html">Home</a>
+    <a href="index.html">InfraMap01</a>
+    <a class="on" href="map.html">Interactive map</a>
+    <a href="../how-to.html">How to use</a>
+  </div>
+</div></nav>
 
-  <div class="stats">
-    <div class="stat"><b>565</b>devices</div>
-    <div class="stat"><b>595</b>staff</div>
-    <div class="stat"><b>3</b>sites</div>
-    <div class="stat"><b>TL-3</b>8 of 12 threat cards in play</div>
+<main class="wrap layout">
+  <div>
+    <h1>InfraMap01 — build a variant</h1>
+    <p class="lead">Pick a size and a threat level. The numbers below are derived from the fleet bands and the
+    telemetry formulas — not typed in. Copy the build command, or download the variant parameters.</p>
+
+    <section class="builder" aria-label="Variant builder">
+      <div>
+        <label class="ctl" for="size">Size (S1–S9)</label>
+        <select id="size"></select>
+      </div>
+      <div>
+        <label class="ctl" for="threat">Threat level (TL-1–TL-5)</label>
+        <select id="threat"></select>
+      </div>
+      <div>
+        <label class="ctl" for="devices">Devices <output id="devout">565</output></label>
+        <input type="range" id="devices" min="10" max="60000" step="5" value="565">
+      </div>
+      <div>
+        <label class="ctl" for="seed">Seed</label>
+        <input type="number" id="seed" value="20261228">
+      </div>
+    </section>
+
+    <div class="grid g4 out">
+      <div class="stat"><b id="o-band">T1</b><span>fleet band</span></div>
+      <div class="stat"><b id="o-devices">565</b><span>devices</span></div>
+      <div class="stat"><b id="o-staff">595</b><span>staff</span></div>
+      <div class="stat"><b id="o-cards">8</b><span>threat cards in play</span></div>
+    </div>
+
+    <h2>Telemetry budget</h2>
+    <table>
+      <thead><tr><th>Measure</th><th>Value</th><th>How it is derived</th></tr></thead>
+      <tbody>
+        <tr><td>Keep-alive ingress</td><td id="o-keep">—</td><td>devices × 96 pings a day ÷ 86,400</td></tr>
+        <tr><td>Inventory ingress</td><td id="o-inv">—</td><td>devices × 20 events a day ÷ 86,400</td></tr>
+        <tr><td>Aggregate ingress</td><td id="o-tot">—</td><td>the two above, added</td></tr>
+        <tr><td>Band ceiling</td><td id="o-ceil">—</td><td>top of the band × 116 ÷ 86,400</td></tr>
+        <tr><td>Share of ceiling</td><td id="o-share">—</td><td>aggregate ÷ ceiling</td></tr>
+        <tr><td>Wake-up burst</td><td id="o-burst">—</td><td>top of the band ÷ dispersal window</td></tr>
+      </tbody>
+    </table>
+
+    <h2>The estate</h2>
+    <div class="grid g3" id="sites"></div>
+
+    <h2>Network map</h2>
+    <svg viewBox="0 0 880 330" role="img" aria-label="Network map: three sites tunnel to a cloud VPC">
+      <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="16" y="20" width="210" height="70" rx="8"/>
+        <rect x="16" y="125" width="210" height="70" rx="8"/>
+        <rect x="16" y="230" width="210" height="70" rx="8"/>
+        <rect x="560" y="70" width="300" height="180" rx="8"/>
+        <path d="M226 55 C 400 55, 400 130, 560 130" marker-end="url(#a)"/>
+        <path d="M226 160 L 560 160" marker-end="url(#a)"/>
+        <path d="M226 265 C 400 265, 400 200, 560 200" marker-end="url(#a)"/>
+      </g>
+      <g fill="currentColor" font-size="13" font-family="system-ui, sans-serif">
+        <text x="30" y="45" font-weight="600">Bengaluru HQ · 10.10.0.0/16</text>
+        <text x="30" y="63">65 staff · 65 laptops · 4 IT</text>
+        <text x="30" y="80" font-size="11">ISP-A + ISP-B · UTM · WireGuard</text>
+        <text x="30" y="150" font-weight="600">Lucknow North Hub · 10.20.0.0/16</text>
+        <text x="30" y="168">180 staff · 150 desktops</text>
+        <text x="30" y="185" font-size="11">ISP-A · UTM · WireGuard</text>
+        <text x="30" y="255" font-weight="600">Bhubaneswar East Field Hub · 10.30.0.0/16</text>
+        <text x="30" y="273">350 staff · 320 tablets + 30 laptops</text>
+        <text x="30" y="290" font-size="11">ISP-A + ISP-B · 4G/5G field links</text>
+        <text x="576" y="96" font-weight="600">Cloud VPC · 10.100.0.0/16</text>
+        <text x="576" y="118">app 10.100.10.0/24</text>
+        <text x="576" y="136">data 10.100.20.0/24</text>
+        <text x="576" y="154">mgmt 10.100.30.0/24</text>
+        <text x="576" y="184" font-size="12">Citizen grievance portal</text>
+        <text x="576" y="202" font-size="12">Call-centre CRM · enrolment sync API</text>
+        <text x="576" y="228" font-size="11">India Stack stubs: e-KYC · DigiLocker · e-District · PFMS</text>
+      </g>
+    </svg>
+    <p class="muted">Synthetic addressing in RFC 1918 space. Tunnels: WireGuard to the cloud VPC.
+    The diagram is the reference map (S2); the numbers above follow the controls.</p>
+
+    <h2>Threat pack at <span id="o-level">TL-3</span></h2>
+    <table>
+      <thead><tr><th>Card</th><th>Scenario</th><th>Level</th><th>CSF</th><th>800-53</th><th>ATT&amp;CK</th><th>OCSF</th><th>Clock</th></tr></thead>
+      <tbody id="pack"></tbody>
+    </table>
+
+    <h2>Build this variant</h2>
+    <pre><code id="cmd">—</code></pre>
+    <div class="btns">
+      <button class="btn primary" id="copy">Copy the command</button>
+      <button class="btn" id="dl">Download variant.json</button>
+    </div>
+    <p class="muted" id="variant-id">Variant S2-TL-3</p>
   </div>
 
-  <h2>The estate</h2>
-  <div class="sites">
-    <div class="card"><h3>Bengaluru HQ <span class="tag">BLR</span></h3><p class="muted">Central administration, programme management, compliance, IT governance</p><p><strong>65</strong> staff · <strong>65</strong> devices (65 laptop)</p><p class="muted">subnet 10.10.0.0/16 · staff 10.10.10.0/24 · guest 10.10.20.0/24 · management 10.10.30.0/24</p><p class="muted">uplinks ISP-A, ISP-B</p></div><div class="card"><h3>Lucknow North Hub <span class="tag">LKO</span></h3><p class="muted">Grievance call centre, district coordination, data verification</p><p><strong>180</strong> staff · <strong>150</strong> devices (150 desktop)</p><p class="muted">subnet 10.20.0.0/16 · call-centre 10.20.10.0/24 · guest 10.20.20.0/24 · management 10.20.30.0/24</p><p class="muted">uplinks ISP-A</p></div><div class="card"><h3>Bhubaneswar East Field Hub <span class="tag">BBS</span></h3><p class="muted">Field enrolment, dispatch, community training</p><p><strong>350</strong> staff · <strong>350</strong> devices (30 laptop, 320 tablet)</p><p class="muted">subnet 10.30.0.0/16 · hub-staff 10.30.10.0/24 · training 10.30.20.0/24 · management 10.30.30.0/24</p><p class="muted">uplinks ISP-A, ISP-B</p></div>
-  </div>
-
-  <h2>Network map</h2>
-  
-<svg viewBox="0 0 880 330" role="img" aria-label="Network map: three sites tunnel to a cloud VPC">
-  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-    <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
-  <g fill="none" stroke="currentColor" stroke-width="1.5">
-    <rect x="16" y="20" width="210" height="70" rx="8"/>
-    <rect x="16" y="125" width="210" height="70" rx="8"/>
-    <rect x="16" y="230" width="210" height="70" rx="8"/>
-    <rect x="560" y="70" width="300" height="180" rx="8"/>
-    <path d="M226 55 C 400 55, 400 130, 560 130" marker-end="url(#a)"/>
-    <path d="M226 160 L 560 160" marker-end="url(#a)"/>
-    <path d="M226 265 C 400 265, 400 200, 560 200" marker-end="url(#a)"/>
-  </g>
-  <g fill="currentColor" font-size="13" font-family="system-ui, sans-serif">
-    <text x="30" y="45" font-weight="600">Bengaluru HQ · 10.10.0.0/16</text>
-    <text x="30" y="63">65 staff · 65 laptops · 4 IT</text>
-    <text x="30" y="80" font-size="11">ISP-A + ISP-B · UTM · WireGuard</text>
-    <text x="30" y="150" font-weight="600">Lucknow North Hub · 10.20.0.0/16</text>
-    <text x="30" y="168">180 staff · 150 desktops</text>
-    <text x="30" y="185" font-size="11">ISP-A · UTM · WireGuard</text>
-    <text x="30" y="255" font-weight="600">Bhubaneswar East Field Hub · 10.30.0.0/16</text>
-    <text x="30" y="273">350 staff · 320 tablets + 30 laptops</text>
-    <text x="30" y="290" font-size="11">ISP-A + ISP-B · 4G/5G field links</text>
-    <text x="576" y="96" font-weight="600">Cloud VPC · 10.100.0.0/16</text>
-    <text x="576" y="118">app 10.100.10.0/24</text>
-    <text x="576" y="136">data 10.100.20.0/24</text>
-    <text x="576" y="154">mgmt 10.100.30.0/24</text>
-    <text x="576" y="184" font-size="12">Citizen grievance portal</text>
-    <text x="576" y="202" font-size="12">Call-centre CRM · enrolment sync API</text>
-    <text x="576" y="228" font-size="11">India Stack stubs: e-KYC · DigiLocker · e-District · PFMS</text>
-  </g>
-</svg>
-  <p class="muted">Synthetic addressing in RFC 1918 space. Tunnels: WireGuard to the cloud VPC.</p>
-
-  <h2>Fleet</h2>
-  <div class="bar"><span class="bl">Android tablets</span><span class="bt"><span class="bf" style="width:56.6%;background:#4b7bec"></span></span><span class="bn">320</span></div>
-  <div class="bar"><span class="bl">Desktops</span><span class="bt"><span class="bf" style="width:26.5%;background:#4b7bec"></span></span><span class="bn">150</span></div>
-  <div class="bar"><span class="bl">Laptops</span><span class="bt"><span class="bf" style="width:16.8%;background:#4b7bec"></span></span><span class="bn">95</span></div>
-  <p class="muted">OS: Android 14 235, Ubuntu 22.04 159, Windows 11 86, Android 13 85</p>
-  <h2>Compliance and patch age</h2>
-  <div class="bar"><span class="bl">Compliant</span><span class="bt"><span class="bf" style="width:71.9%;background:#2f9e44"></span></span><span class="bn">406</span></div>
-  <div class="bar"><span class="bl">Non-compliant</span><span class="bt"><span class="bf" style="width:28.1%;background:#e03131"></span></span><span class="bn">159</span></div>
-  <div class="bar"><span class="bl">Encrypted</span><span class="bt"><span class="bf" style="width:90.8%;background:#2f9e44"></span></span><span class="bn">513</span></div>
-  <div class="bar"><span class="bl">Patched ≤ 14 days</span><span class="bt"><span class="bf" style="width:48.3%;background:#2f9e44"></span></span><span class="bn">273</span></div>
-  <div class="bar"><span class="bl">15–60 days</span><span class="bt"><span class="bf" style="width:31.5%;background:#f08c00"></span></span><span class="bn">178</span></div>
-  <div class="bar"><span class="bl">Over 60 days</span><span class="bt"><span class="bf" style="width:20.2%;background:#e03131"></span></span><span class="bn">114</span></div>
-  <p class="muted">State: ACTIVE 544, MAINTENANCE 13, DECOMMISSIONED 8</p>
-
-  <h2>Threat pack at TL-3</h2>
-  <table>
-    <thead><tr><th>Card</th><th>Scenario</th><th>Level</th><th>CSF</th><th>800-53</th><th>ATT&amp;CK</th><th>OCSF</th><th>Clock</th></tr></thead>
-    <tbody><tr><td><code>TC-01</code></td><td>Lost or stolen field tablet</td><td>TL-1</td><td>PR.DS</td><td>AC-19</td><td>T1409</td><td>5001</td><td>DPDP</td></tr><tr><td><code>TC-05</code></td><td>Personal app installed on a field tablet</td><td>TL-1</td><td>PR.PS</td><td>CM-7</td><td>T1204</td><td>5001</td><td>none</td></tr><tr><td><code>TC-07</code></td><td>Certificate expiry breaks tablet sync</td><td>TL-1</td><td>PR.PS</td><td>SC-17</td><td>—</td><td>4001</td><td>none</td></tr><tr><td><code>TC-03</code></td><td>Credential stuffing on the grievance portal</td><td>TL-2</td><td>DE.CM</td><td>AC-7</td><td>T1110.004</td><td>3002</td><td>none</td></tr><tr><td><code>TC-04</code></td><td>Malware on a call-centre desktop</td><td>TL-2</td><td>DE.CM</td><td>SI-3</td><td>T1204</td><td>2004</td><td>CERT-In 6h</td></tr><tr><td><code>TC-02</code></td><td>Field-worker credentials used to scrape e-KYC at 02:10</td><td>TL-3</td><td>DE.AE</td><td>AC-2</td><td>T1078</td><td>3002</td><td>CERT-In 6h</td></tr><tr><td><code>TC-06</code></td><td>Unpatched desktop hit by a known CVE</td><td>TL-3</td><td>ID.RA</td><td>SI-2</td><td>T1203</td><td>2004</td><td>CERT-In 6h</td></tr><tr><td><code>TC-09</code></td><td>SIM swap on a field tablet</td><td>TL-3</td><td>PR.AA</td><td>IA-4</td><td>T1451</td><td>5001</td><td>none</td></tr></tbody>
-  </table>
-
-  <h2>Size × threat-level matrix</h2>
-  <table>
-    <thead><tr><th>Size</th><th>TL-1</th><th>TL-2</th><th>TL-3</th><th>TL-4</th><th>TL-5</th></tr></thead>
-    <tbody><tr><th>S1 · Single-site office · T0</th><td class="">250</td><td class="">250</td><td class="">250</td><td class="">250</td><td class="">250</td></tr><tr><th>S2 · JanSetu reference · T1</th><td class="">565</td><td class="">565</td><td class="on">565</td><td class="">565</td><td class="">565</td></tr><tr><th>S3 · District cluster · T1</th><td class="">1,000</td><td class="">1,000</td><td class="">1,000</td><td class="">1,000</td><td class="">1,000</td></tr><tr><th>S4 · Multi-district programme · T1</th><td class="">2,500</td><td class="">2,500</td><td class="">2,500</td><td class="">2,500</td><td class="">2,500</td></tr><tr><th>S5 · State programme · T1</th><td class="">5,000</td><td class="">5,000</td><td class="">5,000</td><td class="">5,000</td><td class="">5,000</td></tr><tr><th>S6 · State department · T2</th><td class="">10,000</td><td class="">10,000</td><td class="">10,000</td><td class="">10,000</td><td class="">10,000</td></tr><tr><th>S7 · State department · T2</th><td class="">25,000</td><td class="">25,000</td><td class="">25,000</td><td class="">25,000</td><td class="">25,000</td></tr><tr><th>S8 · State department · T2</th><td class="">50,000</td><td class="">50,000</td><td class="">50,000</td><td class="">50,000</td><td class="">50,000</td></tr><tr><th>S9 · National programme · T3</th><td class="">60,000</td><td class="">60,000</td><td class="">60,000</td><td class="">60,000</td><td class="">60,000</td></tr></tbody>
-  </table>
-  <p class="muted">Highlighted: S2 at TL-3 — the reference map. Each cell is a buildable variant.</p>
-
-  <p class="muted">Part of the <a href="../">JanSetu portal</a>.</p>
+  <aside class="help">
+    <h2>Help</h2>
+    <h3>What this page is</h3>
+    <p>A builder. Choose parameters, see the derived numbers, copy the command or download the
+    parameters. Nothing here changes the published map.</p>
+    <h3>Size</h3>
+    <p>Sets devices, band, sites and staff. Bands: T0 10–250 · T1 251–5,000 · T2 5,001–50,000 ·
+    T3 50,001–500,000.</p>
+    <h3>Devices</h3>
+    <p>The slider makes a custom size. The band is read off the count — you do not choose it.</p>
+    <h3>Threat level</h3>
+    <p>Adds cards. A higher level keeps every card from the lower ones — the pack is cumulative.</p>
+    <h3>Seed</h3>
+    <p>The generator starts from this number. Same seed and parameters give byte-identical data.</p>
+    <h3>EPS</h3>
+    <p>Events per second. Heartbeat 96 a node a day, inventory about 20 a node a day; divide by 86,400.</p>
+    <h3>Next</h3>
+    <ul>
+      <li><a href="index.html">Map overview</a></li>
+      <li><a href="../how-to.html">How to use an image</a></li>
+      <li><a href="catalogue.json">catalogue.json</a></li>
+    </ul>
+  </aside>
 </main>
+
+<script>
+const DATA = {"map": {"id": "INFRAMAP-01", "name": "JanSetu Digital Seva Foundation", "vertical": "institutions", "band": "T1", "devices": 565, "sites": 3, "threat_level": "TL-3", "size_id": "S2", "seed": 20261228}, "base": {"staff": 595, "devices": 565}, "sizes": [{"id": "S1", "label": "Single-site office", "band": "T0", "devices": 250, "sites": 1, "staff": 260}, {"id": "S2", "label": "JanSetu reference", "band": "T1", "devices": 565, "sites": 3, "staff": 595}, {"id": "S3", "label": "District cluster", "band": "T1", "devices": 1000, "sites": 4, "staff": 1050}, {"id": "S4", "label": "Multi-district programme", "band": "T1", "devices": 2500, "sites": 6, "staff": 2600}, {"id": "S5", "label": "State programme", "band": "T1", "devices": 5000, "sites": 10, "staff": 5200}, {"id": "S6", "label": "State department", "band": "T2", "devices": 10000, "sites": 20, "staff": 10400}, {"id": "S7", "label": "State department", "band": "T2", "devices": 25000, "sites": 40, "staff": 26000}, {"id": "S8", "label": "State department", "band": "T2", "devices": 50000, "sites": 60, "staff": 52000}, {"id": "S9", "label": "National programme", "band": "T3", "devices": 60000, "sites": 80, "staff": 62000}], "levels": [{"id": "TL-1", "short": "Baseline", "meaning": "Baseline — opportunistic, commodity, no targeted adversary"}, {"id": "TL-2", "short": "Elevated", "meaning": "Elevated — organised crime, commodity ransomware, phishing"}, {"id": "TL-3", "short": "Substantial", "meaning": "Substantial — targeted activity, some capability, insider risk"}, {"id": "TL-4", "short": "High", "meaning": "High — well-resourced, persistent"}, {"id": "TL-5", "short": "Critical", "meaning": "Critical — nation-state, supply chain, critical infrastructure grade"}], "cards": [{"id": "TC-01", "title": "Lost or stolen field tablet", "level": "TL-1", "csf": "PR.DS", "control": "AC-19", "attack": ["T1409"], "ocsf": [5001], "clock": "DPDP"}, {"id": "TC-02", "title": "Field-worker credentials used to scrape e-KYC at 02:10", "level": "TL-3", "csf": "DE.AE", "control": "AC-2", "attack": ["T1078"], "ocsf": [3002], "clock": "CERT-In 6h"}, {"id": "TC-03", "title": "Credential stuffing on the grievance portal", "level": "TL-2", "csf": "DE.CM", "control": "AC-7", "attack": ["T1110.004"], "ocsf": [3002], "clock": "none"}, {"id": "TC-04", "title": "Malware on a call-centre desktop", "level": "TL-2", "csf": "DE.CM", "control": "SI-3", "attack": ["T1204"], "ocsf": [2004], "clock": "CERT-In 6h"}, {"id": "TC-05", "title": "Personal app installed on a field tablet", "level": "TL-1", "csf": "PR.PS", "control": "CM-7", "attack": ["T1204"], "ocsf": [5001], "clock": "none"}, {"id": "TC-06", "title": "Unpatched desktop hit by a known CVE", "level": "TL-3", "csf": "ID.RA", "control": "SI-2", "attack": ["T1203"], "ocsf": [2004], "clock": "CERT-In 6h"}, {"id": "TC-07", "title": "Certificate expiry breaks tablet sync", "level": "TL-1", "csf": "PR.PS", "control": "SC-17", "attack": [], "ocsf": [4001], "clock": "none"}, {"id": "TC-08", "title": "Rogue API client using a leaked e-KYC token", "level": "TL-4", "csf": "PR.AA", "control": "AC-6", "attack": ["T1078.004"], "ocsf": [3002], "clock": "CERT-In 6h"}, {"id": "TC-09", "title": "SIM swap on a field tablet", "level": "TL-3", "csf": "PR.AA", "control": "IA-4", "attack": ["T1451"], "ocsf": [5001], "clock": "none"}, {"id": "TC-10", "title": "Insider bulk export of citizen records", "level": "TL-4", "csf": "DE.CM", "control": "AU-6", "attack": ["T1213"], "ocsf": [1007], "clock": "DPDP"}, {"id": "TC-11", "title": "Ransomware on the citizen portal workload", "level": "TL-4", "csf": "RS.MA", "control": "CP-9", "attack": ["T1486"], "ocsf": [2004], "clock": "CERT-In 6h"}, {"id": "TC-12", "title": "Tampered APK update pushed to field tablets", "level": "TL-5", "csf": "GV.SC", "control": "SI-7", "attack": ["T1195.002"], "ocsf": [5001], "clock": "CERT-In 6h"}], "sites": [{"id": "BLR", "name": "Bengaluru HQ", "role": "Central administration, programme management, compliance, IT governance", "staff": 65, "devices": 65, "subnet": "10.10.0.0/16", "vlans": "staff 10.10.10.0/24 · guest 10.10.20.0/24 · management 10.10.30.0/24"}, {"id": "LKO", "name": "Lucknow North Hub", "role": "Grievance call centre, district coordination, data verification", "staff": 180, "devices": 150, "subnet": "10.20.0.0/16", "vlans": "call-centre 10.20.10.0/24 · guest 10.20.20.0/24 · management 10.20.30.0/24"}, {"id": "BBS", "name": "Bhubaneswar East Field Hub", "role": "Field enrolment, dispatch, community training", "staff": 350, "devices": 350, "subnet": "10.30.0.0/16", "vlans": "hub-staff 10.30.10.0/24 · training 10.30.20.0/24 · management 10.30.30.0/24"}]};
+const $ = (id) => document.getElementById(id);
+const rank = (l) => parseInt(l.split("-")[1], 10);
+const BANDS = [
+  {id:"T0", hi:250,    w:null},
+  {id:"T1", hi:5000,   w:100},
+  {id:"T2", hi:50000,  w:34},
+  {id:"T3", hi:500000, w:32}
+];
+const bandOf = (n) => BANDS.find((b) => n <= b.hi) || BANDS[3];
+
+let state = { sizeId: DATA.map.size_id, threat: DATA.map.threat_level, devices: DATA.map.devices, seed: DATA.map.seed };
+
+// fill the two list boxes
+DATA.sizes.forEach((s) => {
+  const o = document.createElement("option");
+  o.value = s.id; o.textContent = s.id + " — " + s.label + " (" + s.devices.toLocaleString() + " devices, " + s.band + ")";
+  $("size").appendChild(o);
+});
+DATA.levels.forEach((l) => {
+  const o = document.createElement("option");
+  o.value = l.id; o.textContent = l.id + " — " + l.short;
+  $("threat").appendChild(o);
+});
+$("size").value = state.sizeId;
+$("threat").value = state.threat;
+$("devices").value = state.devices;
+$("seed").value = state.seed;
+
+function fmt(n, d) { return Number(n).toFixed(d); }
+
+function render() {
+  const n = state.devices;
+  const b = bandOf(n);
+  const size = DATA.sizes.find((s) => s.id === state.sizeId);
+  const staff = size && size.devices === n ? size.staff : Math.round(n * DATA.base.staff / DATA.base.devices);
+  const cards = DATA.cards.filter((c) => rank(c.level) <= rank(state.threat));
+  const keep = n * 96 / 86400, inv = n * 20 / 86400, tot = keep + inv;
+  const ceil = b.hi * 116 / 86400;
+
+  $("o-band").textContent = b.id;
+  $("o-devices").textContent = n.toLocaleString();
+  $("o-staff").textContent = staff.toLocaleString();
+  $("o-cards").textContent = cards.length;
+  $("o-level").textContent = state.threat;
+
+  $("o-keep").textContent = fmt(keep, 2) + " EPS";
+  $("o-inv").textContent = fmt(inv, 2) + " EPS";
+  $("o-tot").textContent = fmt(tot, 2) + " EPS";
+  $("o-ceil").textContent = fmt(ceil, 1) + " EPS";
+  $("o-share").textContent = fmt(100 * tot / ceil, 1) + "%";
+  $("o-burst").textContent = b.w ? fmt(b.hi / b.w, 0) + " EPS over " + b.w + " s" : "single host";
+
+  // sites scale with the chosen size
+  const sitesEl = $("sites");
+  sitesEl.innerHTML = "";
+  DATA.sites.forEach((s) => {
+    const dv = Math.round(n * s.devices / DATA.base.devices);
+    const st = Math.round(staff * s.staff / DATA.base.staff);
+    const d = document.createElement("div");
+    d.className = "card sitecard";
+    d.innerHTML = "<h3>" + s.name + " <span class='tag'>" + s.id + "</span></h3>" +
+      "<p class='muted'>" + s.role + "</p>" +
+      "<p><strong>" + st.toLocaleString() + "</strong> staff · <strong>" + dv.toLocaleString() + "</strong> devices</p>" +
+      "<p class='muted'>" + s.subnet + " · " + s.vlans + "</p>";
+    sitesEl.appendChild(d);
+  });
+
+  const tb = $("pack");
+  tb.innerHTML = "";
+  cards.forEach((c) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td><code>" + c.id + "</code></td><td>" + c.title + "</td><td>" + c.level + "</td>" +
+      "<td>" + c.csf + "</td><td>" + c.control + "</td><td>" + (c.attack.join(", ") || "—") + "</td>" +
+      "<td>" + c.ocsf.join(", ") + "</td><td>" + c.clock + "</td>";
+    tb.appendChild(tr);
+  });
+
+  const vid = state.sizeId + "-" + state.threat;
+  $("variant-id").textContent = "Variant " + vid + " · seed " + state.seed;
+  $("cmd").textContent = "python3 code/generate.py --size " + state.sizeId + " --threat " + state.threat +
+    " --seed " + state.seed + " --out out/" + vid;
+  $("devout").textContent = n.toLocaleString();
+}
+
+$("size").addEventListener("change", (e) => {
+  state.sizeId = e.target.value;
+  const s = DATA.sizes.find((x) => x.id === state.sizeId);
+  state.devices = s.devices;
+  $("devices").value = s.devices;
+  render();
+});
+$("threat").addEventListener("change", (e) => { state.threat = e.target.value; render(); });
+$("devices").addEventListener("input", (e) => {
+  state.devices = parseInt(e.target.value, 10);
+  const m = DATA.sizes.find((s) => s.devices === state.devices);
+  if (m) state.sizeId = m.id;
+  $("size").value = state.sizeId;
+  render();
+});
+$("seed").addEventListener("input", (e) => { state.seed = parseInt(e.target.value, 10) || 0; render(); });
+
+$("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("cmd").textContent); $("copy").textContent = "Copied"; }
+  catch (err) { $("copy").textContent = "Select and copy the line"; }
+});
+$("dl").addEventListener("click", () => {
+  const payload = {
+    schema: "inframap-variant/v0.1",
+    map_id: DATA.map.id,
+    variant: state.sizeId + "-" + state.threat,
+    size: state.sizeId,
+    threat_level: state.threat,
+    devices: state.devices,
+    band: bandOf(state.devices).id,
+    seed: state.seed
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2) + "\n"], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "variant-" + state.sizeId + "-" + state.threat + ".json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+render();
+</script>
 </body>
 </html>

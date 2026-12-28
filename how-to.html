@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to use an InfraMap image</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap navin">
+  <a class="brand" href="index.html">JanSetu <span>· InfraMap portal</span></a>
+  <div class="links">
+    <a href="index.html">Home</a>
+    <a href="InfraMap01/">InfraMap01</a>
+    <a href="InfraMap01/map.html">Interactive map</a>
+    <a class="on" href="how-to.html">How to use</a>
+  </div>
+</div></nav>
+
+<main class="wrap layout">
+  <div>
+    <h1>How to use an InfraMap image</h1>
+    <p class="lead">An InfraMap image is the data of one synthetic organisation — people, devices,
+    tickets, network, policies, threat pack — built from a seed. A platform loads it to be tested end to end.</p>
+
+    <h2>1 · The contract: one URL</h2>
+    <p>Hand the platform the catalogue URL. Everything else follows from it.</p>
+    <pre><code>https://janasetu.github.io/InfraMap01/catalogue.json</code></pre>
+    <p>It lists the map (INFRAMAP-01), the nine sizes and the five threat levels. A machine-readable
+    copy of the current build is at <code>InfraMap01/variants.json</code>.</p>
+
+    <h2>2 · Pick a variant</h2>
+    <p>A variant is two parameters, not a copy:</p>
+    <ul>
+      <li><strong>Size</strong> — S1 … S9, which sets the device count, the fleet band (T0–T3), sites and staff.</li>
+      <li><strong>Threat level</strong> — TL-1 … TL-5, which selects the threat cards in play (cumulative).</li>
+    </ul>
+    <p>Use the <a href="InfraMap01/map.html">interactive map</a> to try a combination before building it.</p>
+
+    <h2>3 · Build it</h2>
+    <pre><code>python3 code/generate.py --size S3 --threat TL-4 --out out/S3-TL4
+python3 code/validate.py</code></pre>
+    <p>The build is deterministic: the same seed and configuration give byte-identical output.
+    <code>manifest.json</code> holds the sha256 of every data file.</p>
+
+    <h2>4 · What the image contains</h2>
+    <table>
+      <thead><tr><th>File</th><th>What it is</th></tr></thead>
+      <tbody>
+        <tr><td><code>org.json</code></td><td>Charter: name, vertical, band, sites, totals</td></tr>
+        <tr><td><code>people.json</code></td><td>595 staff — site, OU, role, platform role, device link</td></tr>
+        <tr><td><code>devices.json</code></td><td>565 endpoints — type, OS, compliance, patch age, tokens</td></tr>
+        <tr><td><code>tickets.json</code></td><td>120 service-desk tickets — category, priority, state</td></tr>
+        <tr><td><code>threats.json</code></td><td>Threat pack at the chosen level, with the assurance fields</td></tr>
+        <tr><td><code>network.json</code></td><td>Sites, VLANs, subnets, tunnels, cloud VPC, apps</td></tr>
+        <tr><td><code>events-sample.jsonl</code></td><td>An OCSF-shaped event sample</td></tr>
+        <tr><td><code>manifest.json</code></td><td>Seed, counts, and the sha256 of every file</td></tr>
+      </tbody>
+    </table>
+
+    <h2>5 · Load it into the platform</h2>
+    <ol>
+      <li>Create the organisation from <code>org.json</code>; create the OUs from the site ids (BLR, LKO, BBS).</li>
+      <li>Load the people and assign the platform roles.</li>
+      <li>Enrol the devices and set their state from <code>devices.json</code>.</li>
+      <li>Open the tickets; the threat pack defines the scenarios to run.</li>
+      <li>Verify against <code>manifest.json</code> — the digests must match.</li>
+    </ol>
+
+    <h2>Rules</h2>
+    <ul>
+      <li>Synthetic only — no real person, company, registration, phone number or address.</li>
+      <li>No credential, key or secret in any file; the <code>*_token</code> fields are synthetic identifiers.</li>
+      <li>Size is derived from the fleet bands, never chosen by hand.</li>
+    </ul>
+  </div>
+
+  <aside class="help">
+    <h2>Help</h2>
+    <h3>Short version</h3>
+    <p>Give the platform <code>janasetu.github.io/InfraMap01/catalogue.json</code>, pick a size and a threat
+    level, build, load.</p>
+    <h3>Which size?</h3>
+    <p>Start at S2 (565 devices, T1) — the JanSetu reference. Move up a band when you want to test scale.</p>
+    <h3>Which threat level?</h3>
+    <p>TL-1 is commodity. TL-3 is the reference. TL-5 adds supply chain.</p>
+    <h3>Terms</h3>
+    <ul>
+      <li><strong>Band</strong> — the fleet size class: T0 to T3.</li>
+      <li><strong>Variant</strong> — one size × one threat level.</li>
+      <li><strong>Seed</strong> — the number the generator starts from; same seed, same data.</li>
+    </ul>
+  </aside>
+</main>
+</body>
+</html>

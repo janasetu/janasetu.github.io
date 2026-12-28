@@ -1,0 +1,315 @@
+{
+  "map": {
+    "id": "INFRAMAP-01",
+    "name": "JanSetu Digital Seva Foundation",
+    "vertical": "institutions",
+    "band": "T1",
+    "devices": 565,
+    "sites": 3,
+    "threat_level": "TL-3",
+    "size_id": "S2",
+    "seed": 20261228
+  },
+  "base": {
+    "staff": 595,
+    "devices": 565
+  },
+  "sizes": [
+    {
+      "id": "S1",
+      "label": "Single-site office",
+      "band": "T0",
+      "devices": 250,
+      "sites": 1,
+      "staff": 260
+    },
+    {
+      "id": "S2",
+      "label": "JanSetu reference",
+      "band": "T1",
+      "devices": 565,
+      "sites": 3,
+      "staff": 595
+    },
+    {
+      "id": "S3",
+      "label": "District cluster",
+      "band": "T1",
+      "devices": 1000,
+      "sites": 4,
+      "staff": 1050
+    },
+    {
+      "id": "S4",
+      "label": "Multi-district programme",
+      "band": "T1",
+      "devices": 2500,
+      "sites": 6,
+      "staff": 2600
+    },
+    {
+      "id": "S5",
+      "label": "State programme",
+      "band": "T1",
+      "devices": 5000,
+      "sites": 10,
+      "staff": 5200
+    },
+    {
+      "id": "S6",
+      "label": "State department",
+      "band": "T2",
+      "devices": 10000,
+      "sites": 20,
+      "staff": 10400
+    },
+    {
+      "id": "S7",
+      "label": "State department",
+      "band": "T2",
+      "devices": 25000,
+      "sites": 40,
+      "staff": 26000
+    },
+    {
+      "id": "S8",
+      "label": "State department",
+      "band": "T2",
+      "devices": 50000,
+      "sites": 60,
+      "staff": 52000
+    },
+    {
+      "id": "S9",
+      "label": "National programme",
+      "band": "T3",
+      "devices": 60000,
+      "sites": 80,
+      "staff": 62000
+    }
+  ],
+  "levels": [
+    {
+      "id": "TL-1",
+      "short": "Baseline",
+      "meaning": "Baseline \u2014 opportunistic, commodity, no targeted adversary"
+    },
+    {
+      "id": "TL-2",
+      "short": "Elevated",
+      "meaning": "Elevated \u2014 organised crime, commodity ransomware, phishing"
+    },
+    {
+      "id": "TL-3",
+      "short": "Substantial",
+      "meaning": "Substantial \u2014 targeted activity, some capability, insider risk"
+    },
+    {
+      "id": "TL-4",
+      "short": "High",
+      "meaning": "High \u2014 well-resourced, persistent"
+    },
+    {
+      "id": "TL-5",
+      "short": "Critical",
+      "meaning": "Critical \u2014 nation-state, supply chain, critical infrastructure grade"
+    }
+  ],
+  "cards": [
+    {
+      "id": "TC-01",
+      "title": "Lost or stolen field tablet",
+      "level": "TL-1",
+      "csf": "PR.DS",
+      "control": "AC-19",
+      "attack": [
+        "T1409"
+      ],
+      "ocsf": [
+        5001
+      ],
+      "clock": "DPDP"
+    },
+    {
+      "id": "TC-02",
+      "title": "Field-worker credentials used to scrape e-KYC at 02:10",
+      "level": "TL-3",
+      "csf": "DE.AE",
+      "control": "AC-2",
+      "attack": [
+        "T1078"
+      ],
+      "ocsf": [
+        3002
+      ],
+      "clock": "CERT-In 6h"
+    },
+    {
+      "id": "TC-03",
+      "title": "Credential stuffing on the grievance portal",
+      "level": "TL-2",
+      "csf": "DE.CM",
+      "control": "AC-7",
+      "attack": [
+        "T1110.004"
+      ],
+      "ocsf": [
+        3002
+      ],
+      "clock": "none"
+    },
+    {
+      "id": "TC-04",
+      "title": "Malware on a call-centre desktop",
+      "level": "TL-2",
+      "csf": "DE.CM",
+      "control": "SI-3",
+      "attack": [
+        "T1204"
+      ],
+      "ocsf": [
+        2004
+      ],
+      "clock": "CERT-In 6h"
+    },
+    {
+      "id": "TC-05",
+      "title": "Personal app installed on a field tablet",
+      "level": "TL-1",
+      "csf": "PR.PS",
+      "control": "CM-7",
+      "attack": [
+        "T1204"
+      ],
+      "ocsf": [
+        5001
+      ],
+      "clock": "none"
+    },
+    {
+      "id": "TC-06",
+      "title": "Unpatched desktop hit by a known CVE",
+      "level": "TL-3",
+      "csf": "ID.RA",
+      "control": "SI-2",
+      "attack": [
+        "T1203"
+      ],
+      "ocsf": [
+        2004
+      ],
+      "clock": "CERT-In 6h"
+    },
+    {
+      "id": "TC-07",
+      "title": "Certificate expiry breaks tablet sync",
+      "level": "TL-1",
+      "csf": "PR.PS",
+      "control": "SC-17",
+      "attack": [],
+      "ocsf": [
+        4001
+      ],
+      "clock": "none"
+    },
+    {
+      "id": "TC-08",
+      "title": "Rogue API client using a leaked e-KYC token",
+      "level": "TL-4",
+      "csf": "PR.AA",
+      "control": "AC-6",
+      "attack": [
+        "T1078.004"
+      ],
+      "ocsf": [
+        3002
+      ],
+      "clock": "CERT-In 6h"
+    },
+    {
+      "id": "TC-09",
+      "title": "SIM swap on a field tablet",
+      "level": "TL-3",
+      "csf": "PR.AA",
+      "control": "IA-4",
+      "attack": [
+        "T1451"
+      ],
+      "ocsf": [
+        5001
+      ],
+      "clock": "none"
+    },
+    {
+      "id": "TC-10",
+      "title": "Insider bulk export of citizen records",
+      "level": "TL-4",
+      "csf": "DE.CM",
+      "control": "AU-6",
+      "attack": [
+        "T1213"
+      ],
+      "ocsf": [
+        1007
+      ],
+      "clock": "DPDP"
+    },
+    {
+      "id": "TC-11",
+      "title": "Ransomware on the citizen portal workload",
+      "level": "TL-4",
+      "csf": "RS.MA",
+      "control": "CP-9",
+      "attack": [
+        "T1486"
+      ],
+      "ocsf": [
+        2004
+      ],
+      "clock": "CERT-In 6h"
+    },
+    {
+      "id": "TC-12",
+      "title": "Tampered APK update pushed to field tablets",
+      "level": "TL-5",
+      "csf": "GV.SC",
+      "control": "SI-7",
+      "attack": [
+        "T1195.002"
+      ],
+      "ocsf": [
+        5001
+      ],
+      "clock": "CERT-In 6h"
+    }
+  ],
+  "sites": [
+    {
+      "id": "BLR",
+      "name": "Bengaluru HQ",
+      "role": "Central administration, programme management, compliance, IT governance",
+      "staff": 65,
+      "devices": 65,
+      "subnet": "10.10.0.0/16",
+      "vlans": "staff 10.10.10.0/24 \u00b7 guest 10.10.20.0/24 \u00b7 management 10.10.30.0/24"
+    },
+    {
+      "id": "LKO",
+      "name": "Lucknow North Hub",
+      "role": "Grievance call centre, district coordination, data verification",
+      "staff": 180,
+      "devices": 150,
+      "subnet": "10.20.0.0/16",
+      "vlans": "call-centre 10.20.10.0/24 \u00b7 guest 10.20.20.0/24 \u00b7 management 10.20.30.0/24"
+    },
+    {
+      "id": "BBS",
+      "name": "Bhubaneswar East Field Hub",
+      "role": "Field enrolment, dispatch, community training",
+      "staff": 350,
+      "devices": 350,
+      "subnet": "10.30.0.0/16",
+      "vlans": "hub-staff 10.30.10.0/24 \u00b7 training 10.30.20.0/24 \u00b7 management 10.30.30.0/24"
+    }
+  ]
+}
