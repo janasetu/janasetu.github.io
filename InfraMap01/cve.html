@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CVE dataset — InfraMap01</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap navin">
+  <a class="brand" href="../index.html">JanSetu <span>· InfraMap portal</span></a>
+  <div class="links">
+    <a href="../index.html">Home</a>
+    <a href="index.html">InfraMap01</a>
+    <a href="map.html">Interactive map</a>
+    <a href="command.html">Command</a>
+    <a href="cve.html">CVE</a>
+    <a href="../how-to.html">How to use</a>
+  </div>
+</div></nav>
+<main class="wrap layout">
+  <div>
+
+    <h1>CVE dataset</h1>
+    <div class="callout"><strong>Latest CVE dataset ready for test setup:</strong>
+    CISA KEV + EPSS + NVD CVSS — snapshot <strong>2026-12-29</strong> —
+    <strong>877</strong> entries in scope of 1591 in the catalogue.</div>
+    <p class="lead">Tools read it, check the estate against it, and act on it — alert, warn, or open a ticket.</p>
+
+    <h2>What is in it</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>cve</code></td><td>CVE identifier</td></tr>
+        <tr><td><code>vendor</code>, <code>product</code></td><td>the affected vendor and product</td></tr>
+        <tr><td><code>cvss3</code></td><td>NVD severity score, 0–10</td></tr>
+        <tr><td><code>epss</code>, <code>epss_percentile</code></td><td>FIRST exploitation probability and its percentile</td></tr>
+        <tr><td><code>description</code></td><td>one-paragraph description</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Sources</h2>
+    <ul>
+      <li><strong>CISA Known Exploited Vulnerabilities</strong> — the exploited-in-the-wild catalogue</li>
+      <li><strong>FIRST EPSS</strong> — exploitation probability score</li>
+      <li><strong>NVD CVSS</strong> — severity score</li>
+    </ul>
+    <p class="muted">Snapshot taken from the public KEV + EPSS + NVD mirror; in scope are the vendors of
+    this estate's OS families, apps, edge and cloud: Microsoft, Google, Android, Linux, Mozilla, Adobe, Fortinet, SonicWall, Palo Alto Networks, Cisco, Ivanti, Citrix, VMware, Apache, OpenSSL, Oracle, Red Hat.</p>
+
+    <h2>Highest exploitation probability</h2>
+    <table>
+      <thead><tr><th>CVE</th><th>Vendor</th><th>CVSS3</th><th>EPSS</th><th>Description</th></tr></thead>
+      <tbody><tr><td><code>CVE-2014-0160</code></td><td>OpenSSL</td><td>7.5</td><td>0.99999</td><td>The TLS and DTLS implementations in OpenSSL do not properly handle Heartbeat Extension packets, which allows r…</td></tr><tr><td><code>CVE-2015-1635</code></td><td>Microsoft</td><td>9.8</td><td>0.99999</td><td>Microsoft HTTP protocol stack (HTTP.sys) contains a vulnerability that allows for remote code execution.</td></tr><tr><td><code>CVE-2017-5638</code></td><td>Apache</td><td>9.8</td><td>0.99999</td><td>Apache Struts Jakarta Multipart parser allows for malicious file upload using the Content-Type value, leading …</td></tr><tr><td><code>CVE-2018-13379</code></td><td>Fortinet</td><td>9.1</td><td>0.99999</td><td>Fortinet FortiOS SSL VPN web portal contains a path traversal vulnerability that may allow an unauthenticated …</td></tr><tr><td><code>CVE-2019-0708</code></td><td>Microsoft</td><td>9.8</td><td>0.99999</td><td>Microsoft Remote Desktop Services, formerly known as Terminal Service, contains an unspecified vulnerability t…</td></tr><tr><td><code>CVE-2019-11510</code></td><td>Ivanti</td><td>10.0</td><td>0.99999</td><td>Ivanti Pulse Connect Secure contains an arbitrary file read vulnerability that allows an unauthenticated remot…</td></tr><tr><td><code>CVE-2019-19781</code></td><td>Citrix</td><td>9.8</td><td>0.99999</td><td>Citrix ADC, Citrix Gateway, and multiple Citrix SD-WAN WANOP appliance models contain an unspecified vulnerabi…</td></tr><tr><td><code>CVE-2021-1498</code></td><td>Cisco</td><td>9.8</td><td>0.99999</td><td>Cisco HyperFlex HX Installer Virtual Machine contains an insufficient input validation vulnerability which cou…</td></tr><tr><td><code>CVE-2021-21985</code></td><td>VMware</td><td>9.8</td><td>0.99999</td><td>VMware vSphere Client contains an improper input validation vulnerability in the Virtual SAN Health Check plug…</td></tr><tr><td><code>CVE-2021-22005</code></td><td>VMware</td><td>9.8</td><td>0.99999</td><td>VMware vCenter Server contains a file upload vulnerability in the Analytics service that allows a user with ne…</td></tr></tbody>
+    </table>
+
+    <h2>How a tool uses it</h2>
+    <ol>
+      <li><strong>Read</strong> — <code>cve-dataset.json</code> at this path; the <code>dataset_date</code> is the baseline.</li>
+      <li><strong>Check</strong> — match <code>vendor</code>/<code>product</code> against the estate's OS and apps
+      (<code>devices.json</code> carries OS per device).</li>
+      <li><strong>Act</strong> — raise an alert, a warning, or a ticket; the EPSS and CVSS fields decide the order.</li>
+    </ol>
+
+    <h2>Refreshing to the latest</h2>
+    <pre><code>python3 code/cve_sync.py</code></pre>
+    <p class="muted">Re-runs the snapshot at run time, writes a new <code>dataset_date</code> and digest, and
+    the manifest records it. Tests stay pinned to a date until someone re-syncs.</p>
+    <p><a href="cve-dataset.json">cve-dataset.json</a> — 877 entries, 2026-12-29</p>
+    
+  </div>
+  <aside class="help">
+    <h2>Help</h2>
+
+    <h3>What this page is</h3>
+    <p>The CVE dataset announcement: what it is, its date, and how a tool reads, checks and acts on it.</p>
+    <h3>Baseline</h3>
+    <p>The snapshot date is the baseline. Re-run <code>cve_sync.py</code> to move to the latest.</p>
+    <h3>Next</h3>
+    <ul><li><a href="command.html">Command and control</a></li><li><a href="index.html">Map overview</a></li></ul>
+    
+  </aside>
+</main>
+<footer class="foot">InfraMap01 v1.0.0 · synthetic organisation · data of 2026-12-29 · <a href="https://github.com/janasetu/InfraMap01">source</a></footer>
+</body>
+</html>

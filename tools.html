@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tool decision — InfraMap01</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap navin">
+  <a class="brand" href="index.html">JanSetu <span>· InfraMap portal</span></a>
+  <div class="links">
+    <a href="index.html">Home</a>
+    <a href="InfraMap01/index.html">InfraMap01</a>
+    <a href="InfraMap01/map.html">Interactive map</a>
+    <a href="management.html">Management</a>
+    <a href="tools.html">Tools</a>
+    <a href="InfraMap01/cve.html">CVE</a>
+    <a href="how-to.html">How to use</a>
+  </div>
+</div></nav>
+<main class="wrap layout">
+  <div>
+
+    <h1>Tool decision — adopt, integrate or consolidate</h1>
+    <p class="lead">For each of the three categories, the organisation's position today becomes one of
+    three choices. The tooling posture is a parameter of the map: four positions, from greenfield to
+    fully tooled.</p>
+
+    <h2>The four postures</h2>
+    <table>
+      <thead><tr><th>Posture</th><th>What the organisation owns today</th><th>Endpoint</th><th>ITSM</th><th>SIEM</th></tr></thead>
+      <tbody>
+        <tr><td><code>TP-0</code> Greenfield</td><td>nothing</td><td>engine</td><td>engine</td><td>engine</td></tr>
+        <tr><td><code>TP-1</code> Endpoint tool</td><td>an incumbent MDM</td><td>adapter</td><td>engine</td><td>engine</td></tr>
+        <tr><td><code>TP-2</code> Two of three</td><td>endpoint and service tools</td><td>adapter</td><td>adapter</td><td>engine</td></tr>
+        <tr><td><code>TP-3</code> Fully tooled</td><td>all three</td><td>adapter</td><td>adapter</td><td>adapter</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">An adapter reads the incumbent's data and normalises it; the engine is the platform's own.
+    The two states are not interchangeable and the surface always says which one it is showing.</p>
+
+    <h2>The decision, per category</h2>
+    <table>
+      <thead><tr><th>Category</th><th>What is at stake here</th><th>Keep and integrate</th><th>Adopt the engine</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Endpoint management</strong></td>
+        <td>565 devices — 320 field tablets, 150 desktops, 95 laptops</td>
+        <td>the incumbent stays the record; the platform reads it through an adapter and adds the cross-pillar view</td>
+        <td>the platform owns enrolment, policy, patch rings and remote lock</td></tr>
+        <tr><td><strong>ITSM</strong></td>
+        <td>120 tickets, SLA clocks, change records, patch campaigns</td>
+        <td>tickets stay in the incumbent; the platform correlates them with devices and detections</td>
+        <td>the platform runs the desk, the CMDB and the patch rings</td></tr>
+        <tr><td><strong>Detection</strong></td>
+        <td>8 threat scenarios; 6 carry the CERT-In 6-hour clock</td>
+        <td>an existing SIEM keeps the feed; the platform adds triage and the response path</td>
+        <td>the platform runs detection, triage and the approval chain</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Three rules for choosing</h2>
+    <ul>
+      <li><strong>Integrate</strong> when the incumbent is used, owned and trusted — the platform adds the view, not a replacement.</li>
+      <li><strong>Adopt</strong> when the category is empty — a greenfield category is the cheapest to start native.</li>
+      <li><strong>Consolidate</strong> when two tools of one category appear — a migration or an acquisition — and record the expiry.</li>
+    </ul>
+    <p class="muted">A choice is a parameter, not a rebuild: moving a category from adapter to engine is a
+    configuration change on the same map.</p>
+    
+  </div>
+  <aside class="help">
+    <h2>Help</h2>
+
+    <h3>What this page is</h3>
+    <p>The tool decision table: for endpoint management, ITSM and detection — keep and integrate, or adopt the engine.</p>
+    <h3>The four postures</h3>
+    <p>TP-0 greenfield · TP-1 endpoint tool · TP-2 two of three · TP-3 fully tooled.</p>
+    <h3>Next</h3>
+    <ul><li><a href="management.html">Management view</a></li><li><a href="InfraMap01/map.html">Interactive map</a></li></ul>
+    
+  </aside>
+</main>
+<footer class="foot">InfraMap01 v1.0.0 · synthetic organisation · data of 2026-12-29 · <a href="https://github.com/janasetu/InfraMap01">source</a></footer>
+</body>
+</html>

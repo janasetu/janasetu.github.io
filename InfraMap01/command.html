@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command and control — InfraMap01</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap navin">
+  <a class="brand" href="../index.html">JanSetu <span>· InfraMap portal</span></a>
+  <div class="links">
+    <a href="../index.html">Home</a>
+    <a href="index.html">InfraMap01</a>
+    <a href="map.html">Interactive map</a>
+    <a href="command.html">Command</a>
+    <a href="cve.html">CVE</a>
+    <a href="../how-to.html">How to use</a>
+  </div>
+</div></nav>
+<main class="wrap layout">
+  <div>
+
+    <h1>Command and control — who decides what</h1>
+    <p class="lead">The organisation's governance, drawn from the same data: ten roles, who holds them
+    here, and the path a decision takes from a detection to a recorded action.</p>
+
+    <h2>The team</h2>
+    <div class="grid g4">
+      <div class="stat"><b>4</b><span>IT staff hold the four admin roles</span></div>
+      <div class="stat"><b>6</b><span>Auditors</span></div>
+      <div class="stat"><b>585</b><span>Viewers</span></div>
+      <div class="stat"><b>0</b><span>SecurityAnalyst — unfilled</span></div>
+    </div>
+    <p class="muted">Four IT staff for 595 people and 565 devices: the span is why the chain below
+    has to be explicit.</p>
+
+    <h2>The ten roles</h2>
+    <table>
+      <thead><tr><th>Role</th><th>Held here</th><th>May do</th><th>May never</th></tr></thead>
+      <tbody><tr><td><strong>Viewer</strong></td><td>585</td><td>Reading posture in their own OU</td><td>see another OU, or act</td></tr><tr><td><strong>Auditor</strong></td><td>6</td><td>Reading everything, including the audit ledger, across OUs</td><td>act on anything, or alter a record</td></tr><tr><td><strong>SecurityAnalyst</strong></td><td>—</td><td>Triaging detections, investigating, proposing containment</td><td>approve an action, or wipe</td></tr><tr><td><strong>SecurityLead</strong></td><td>1</td><td>Approving security actions; second approver on two-person actions</td><td>approve an action they proposed</td></tr><tr><td><strong>EndpointAdmin</strong></td><td>1</td><td>Device lifecycle, policy, enrolment, device actions</td><td>approve a fleet-wide campaign alone</td></tr><tr><td><strong>ServiceManager</strong></td><td>1</td><td>Tickets, changes, patch campaigns</td><td>dispatch a patch without approval</td></tr><tr><td><strong>OUAdmin</strong></td><td>—</td><td>Configuring one OU; granting roles within it</td><td>grant a role outside their OU, or grant OrgAdmin</td></tr><tr><td><strong>OrgAdmin</strong></td><td>1</td><td>Tenant configuration, creating OUs, granting roles tenant-wide</td><td>approve pillar actions; touch the substrate</td></tr><tr><td><strong>PlatformAdmin</strong></td><td>—</td><td>Installing, upgrading, restoring; the substrate</td><td>approve any pillar action; read tenant security data</td></tr><tr><td><strong>BreakGlassOperator</strong></td><td>—</td><td>Exceptional, time-boxed access under dual key</td><td>persist beyond the session, or act without post-hoc review</td></tr></tbody>
+    </table>
+
+    <h2>The path of a decision</h2>
+    <ol>
+      <li><strong>Detect</strong> — a signal arrives from a device, a ticket or a log.</li>
+      <li><strong>Propose</strong> — a SecurityAnalyst triages and proposes a containment action.</li>
+      <li><strong>Approve</strong> — a SecurityLead approves; a destructive action needs two approvers.</li>
+      <li><strong>Act</strong> — the engine executes; the command is signed and recorded.</li>
+      <li><strong>Evidence</strong> — the ledger keeps the decision, the approver and the outcome.</li>
+    </ol>
+
+    <h2>Separation rules</h2>
+    <ul>
+      <li>Nobody approves an action they proposed.</li>
+      <li>The person who installs and restores the platform does not approve device actions.</li>
+      <li>Two-person approval for anything destructive: wipe, isolate at scale, revoke.</li>
+      <li>Break-glass is time-boxed, dual-key and reviewed afterwards.</li>
+    </ul>
+
+    <h2>The clock</h2>
+    <p>6 of the 12 threat cards carry a CERT-In 6-hour reporting clock and
+    2 carry a DPDP obligation. From detection, the organisation has six hours to report — which is
+    why the path above is short: detect → propose → approve → act → evidence.</p>
+    
+  </div>
+  <aside class="help">
+    <h2>Help</h2>
+
+    <h3>What this page is</h3>
+    <p>The command-and-control view: the ten roles, who holds them in JanSetu, and the path a decision takes.</p>
+    <h3>Key rule</h3>
+    <p>Nobody approves what they proposed; the installer cannot approve a device action.</p>
+    <h3>Next</h3>
+    <ul><li><a href="index.html">Map overview</a></li><li><a href="cve.html">CVE dataset</a></li></ul>
+    
+  </aside>
+</main>
+<footer class="foot">InfraMap01 v1.0.0 · synthetic organisation · data of 2026-12-29 · <a href="https://github.com/janasetu/InfraMap01">source</a></footer>
+</body>
+</html>

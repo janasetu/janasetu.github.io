@@ -109,5 +109,27 @@
       "meaning": "Critical \u2014 nation-state, supply chain, critical infrastructure grade"
     }
   ],
-  "variants": 45
+  "postures": [
+    {
+      "id": "TP-0",
+      "label": "Greenfield",
+      "summary": "no incumbent endpoint, service or detection tool"
+    },
+    {
+      "id": "TP-1",
+      "label": "Endpoint tool only",
+      "summary": "an incumbent MDM, no service or detection tool"
+    },
+    {
+      "id": "TP-2",
+      "label": "Two of three",
+      "summary": "incumbent endpoint and service tools, no detection"
+    },
+    {
+      "id": "TP-3",
+      "label": "Fully tooled",
+      "summary": "incumbent endpoint, service and detection tools \u2014 the platform is a view"
+    }
+  ],
+  "variants": 180
 }

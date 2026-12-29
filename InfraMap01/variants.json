@@ -8,7 +8,8 @@
     "sites": 3,
     "threat_level": "TL-3",
     "size_id": "S2",
-    "seed": 20261228
+    "seed": 20261228,
+    "posture": "TP-0"
   },
   "base": {
     "staff": 595,
@@ -335,5 +336,51 @@
       "stale": 114
     },
     "tickets": 120
-  }
+  },
+  "postures": [
+    {
+      "id": "TP-0",
+      "label": "Greenfield",
+      "summary": "no incumbent endpoint, service or detection tool",
+      "engines": {
+        "endpoint": "engine",
+        "itsm": "engine",
+        "siem": "engine"
+      },
+      "adapters": 0
+    },
+    {
+      "id": "TP-1",
+      "label": "Endpoint tool only",
+      "summary": "an incumbent MDM, no service or detection tool",
+      "engines": {
+        "endpoint": "adapter",
+        "itsm": "engine",
+        "siem": "engine"
+      },
+      "adapters": 1
+    },
+    {
+      "id": "TP-2",
+      "label": "Two of three",
+      "summary": "incumbent endpoint and service tools, no detection",
+      "engines": {
+        "endpoint": "adapter",
+        "itsm": "adapter",
+        "siem": "engine"
+      },
+      "adapters": 2
+    },
+    {
+      "id": "TP-3",
+      "label": "Fully tooled",
+      "summary": "incumbent endpoint, service and detection tools \u2014 the platform is a view",
+      "engines": {
+        "endpoint": "adapter",
+        "itsm": "adapter",
+        "siem": "adapter"
+      },
+      "adapters": 3
+    }
+  ]
 }

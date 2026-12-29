@@ -11,8 +11,11 @@
   <a class="brand" href="index.html">JanSetu <span>· InfraMap portal</span></a>
   <div class="links">
     <a href="index.html">Home</a>
-    <a href="InfraMap01/">InfraMap01</a>
+    <a href="InfraMap01/index.html">InfraMap01</a>
     <a href="InfraMap01/map.html">Interactive map</a>
+    <a href="management.html">Management</a>
+    <a href="tools.html">Tools</a>
+    <a href="InfraMap01/cve.html">CVE</a>
     <a class="on" href="how-to.html">How to use</a>
   </div>
 </div></nav>
@@ -34,6 +37,8 @@
     <ul>
       <li><strong>Size</strong> — S1 … S9, which sets the device count, the fleet band (T0–T3), sites and staff.</li>
       <li><strong>Threat level</strong> — TL-1 … TL-5, which selects the threat cards in play (cumulative).</li>
+      <li><strong>Tooling posture</strong> — TP-0 … TP-3: what the organisation already owns (nothing, an endpoint
+      tool, two of three, all three) — an engine or an adapter per category.</li>
     </ul>
     <p>Use the <a href="InfraMap01/map.html">interactive map</a> to try a combination before building it.</p>
 
@@ -54,7 +59,8 @@ python3 code/validate.py</code></pre>
         <tr><td><code>threats.json</code></td><td>Threat pack at the chosen level, with the assurance fields</td></tr>
         <tr><td><code>network.json</code></td><td>Sites, VLANs, subnets, tunnels, cloud VPC, apps</td></tr>
         <tr><td><code>events-sample.jsonl</code></td><td>An OCSF-shaped event sample</td></tr>
-        <tr><td><code>manifest.json</code></td><td>Seed, counts, and the sha256 of every file</td></tr>
+        <tr><td><code>cve-dataset.json</code></td><td>CVE dataset snapshot: date, counts, entries</td></tr>
+        <tr><td><code>manifest.json</code></td><td>Seed, counts, CVE dataset date, and the sha256 of every file</td></tr>
       </tbody>
     </table>
 
@@ -66,6 +72,14 @@ python3 code/validate.py</code></pre>
       <li>Open the tickets; the threat pack defines the scenarios to run.</li>
       <li>Verify against <code>manifest.json</code> — the digests must match.</li>
     </ol>
+
+    <h2>6 · The CVE dataset</h2>
+    <p>The image ships a pinned CVE snapshot — CISA KEV + EPSS + NVD CVSS, 877 entries in scope of 1,591,
+    dated <strong>2026-12-29</strong>. A tool reads it, matches <code>vendor</code>/<code>product</code> against
+    the estate's OS and apps, and acts: alert, warn, open a ticket.</p>
+    <pre><code>python3 code/cve_sync.py</code></pre>
+    <p class="muted">Re-run at test time to move the baseline to the latest; the new date goes into the manifest.
+    See <a href="InfraMap01/cve.html">the CVE page</a>.</p>
 
     <h2>Rules</h2>
     <ul>
@@ -92,5 +106,7 @@ python3 code/validate.py</code></pre>
     </ul>
   </aside>
 </main>
+<footer class="foot">InfraMap01 v1.0.0 · synthetic organisation · data of 2026-12-29 ·
+<a href="https://github.com/janasetu/InfraMap01">source</a></footer>
 </body>
 </html>
