@@ -5,19 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to use an InfraMap image</title>
 <link rel="stylesheet" href="style.css">
+<link rel="icon" href="brand/favicon-32.png">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 </head>
 <body>
 <nav class="nav"><div class="wrap navin">
-  <a class="brand" href="index.html">JanSetu <span>· InfraMap portal</span></a>
-  <div class="links">
-    <a href="index.html">Home</a>
-    <a href="InfraMap01/index.html">InfraMap01</a>
-    <a href="InfraMap01/map.html">Interactive map</a>
-    <a href="management.html">Management</a>
-    <a href="tools.html">Tools</a>
-    <a href="InfraMap01/cve.html">CVE</a>
-    <a class="on" href="how-to.html">How to use</a>
-  </div>
+  <a class="brand" href="index"><img src="brand/logo-mark.png" alt="JanSetu" height="30"><span>· InfraMap portal</span></a>
+  <div class="links"><a href="index">Home</a><a href="InfraMap01/">InfraMap01</a><a href="InfraMap01/map">Interactive map</a><a href="management">Management</a><a href="tools">Tools</a><a href="InfraMap01/cve">CVE</a><a class="on" href="how-to">How to use</a></div>
 </div></nav>
 
 <main class="wrap layout">
@@ -40,7 +34,7 @@
       <li><strong>Tooling posture</strong> — TP-0 … TP-3: what the organisation already owns (nothing, an endpoint
       tool, two of three, all three) — an engine or an adapter per category.</li>
     </ul>
-    <p>Use the <a href="InfraMap01/map.html">interactive map</a> to try a combination before building it.</p>
+    <p>Use the <a href="InfraMap01/map">interactive map</a> to try a combination before building it.</p>
 
     <h2>3 · Build it</h2>
     <pre><code>python3 code/generate.py --size S3 --threat TL-4 --out out/S3-TL4
@@ -79,7 +73,7 @@ python3 code/validate.py</code></pre>
     the estate's OS and apps, and acts: alert, warn, open a ticket.</p>
     <pre><code>python3 code/cve_sync.py</code></pre>
     <p class="muted">Re-run at test time to move the baseline to the latest; the new date goes into the manifest.
-    See <a href="InfraMap01/cve.html">the CVE page</a>.</p>
+    See <a href="InfraMap01/cve">the CVE page</a>.</p>
 
     <h2>Rules</h2>
     <ul>

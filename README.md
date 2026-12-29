@@ -18,9 +18,14 @@ and address is generated.
 | `InfraMap01/catalogue.json` | The URL a platform is given: map entry, sizes, levels, postures |
 | `InfraMap01/variants.json` | Sizes, levels, postures, threat cards and sites, machine-readable |
 | `InfraMap01/cve-dataset.json` | CVE snapshot — CISA KEV + EPSS + NVD CVSS, 2026-12-29 |
+| `brand/` | JanSetu brand assets: logo mark, lockup, app icon, favicons |
 | `style.css` | Shared stylesheet |
 
-Each page carries a help panel on the right and the same navigation bar.
+Each page carries a help panel on the right and the same navigation bar with a link home.
+URLs are clean: `/management`, `/tools`, `/how-to`, `/InfraMap01/map` — no `.html` in the path.
+
+Brand palette: Deep Navy `#19263A`, Teal Bridge `#0E8F84`, Civic Cyan `#0EA5E9`, Warm Amber `#F4A01C`,
+Soft Gray `#F1F5F9`.
 
 ## Adding a map
 
